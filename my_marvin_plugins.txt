@@ -1,0 +1,10 @@
+cloudbees-folder:lastest
+configuration-as-code:lastest
+credentials:lastest
+github:lastest
+instance-identity:lastest
+job-dsl:lastest
+script-security:lastest
+structs:lastest
+role-strategy:lastest
+ws-cleanup:lastest
