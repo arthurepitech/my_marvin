@@ -1,14 +1,15 @@
-version: '3'
-
+version: '3.8'
 services:
   jenkins:
-    privileged: true
     build: .
-    image: jenkins/jenkins:latest
     ports:
-      - 8080:8080
+      - "8080:8080"
+    volumes:
+      - jenkins_home:/var/jenkins_home
     environment:
-      USER_CHOCOLATEEN_PASSWORD: "password"
-      USER_VAUGIE_G_PASSWORD: "password"
-      USER_I_DONT_KNOW_PASSWORD: "password"
-      USER_NASSO_PASSWORD: "password" 
+      - USER_CHOCOLATEEN_PASSWORD=chocolatine
+      - USER_VAUGIE_G_PASSWORD=vaugie
+      - USER_I_DONT_KNOW_PASSWORD=idk
+      - USER_NASSO_PASSWORD=nasso
+volumes:
+  jenkins_home:

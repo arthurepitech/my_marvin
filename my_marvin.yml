@@ -1,49 +1,5 @@
 jenkins:
   systemMessage: "Welcome to the Chocolatine-Powered Marvin Jenkins Instance."
-  authorizationStrategy:
-    roleBased:
-      roles:
-        global:
-          - name: "admin"
-            description: "Marvin master"
-            pattern: ".*"
-            permissions:
-              - "Overall/Administer"
-            assignedSIDs:
-              - "chocolateen"
-          - name: "ape"
-            description: "Pedagogical team member"
-            pattern: ".*"
-            permissions:
-              - "Overall/Read"
-              - "Job/Build"
-              - "Job/Read"
-              - "Job/Workspace"
-            assignedSIDs:
-              - "i_dont_know"
-          - name: "gorilla"
-            description: "Group Obsessively Researching Innovation Linked to Learning and Accomplishment"
-            pattern: ".*"
-            permissions:
-              - "Overall/Read"
-              - "Job/Build"
-              - "Job/Read"
-              - "Job/Workspace"
-              - "Job/Create"
-              - "Job/Configure"
-              - "Job/Delete"
-              - "Job/Move"
-            assignedSIDs:
-              - "vaugie_g"
-          - name: "assist"
-            description: "Assistant"
-            pattern: ".*"
-            permissions:
-              - "Overall/Read"
-              - "Job/Read"
-              - "Job/Workspace"
-            assignedSIDs:
-              - "nasso"
   securityRealm:
     local:
       allowsSignup: false
@@ -62,5 +18,50 @@ jenkins:
         name: "Nassim"
         password: ${USER_NASSO_PASSWORD}
 
+  authorizationStrategy:
+    roleBased:
+      roles:
+        global:
+          - name: "admin"
+            description: "Marvin master"
+            pattern: ".*"
+            permissions:
+              - "Overall/Administer"
+              - "Overall/Read"
+            entries:
+              - user: "chocolateen"
+          - name: "ape"
+            description: "Pedagogical team member"
+            pattern: ".*"
+            permissions:
+              - "Overall/Read"
+              - "Job/Build"
+              - "Job/Read"
+              - "Job/Workspace"
+            entries:
+              - user: "i_dont_know"
+          - name: "gorilla"
+            description: "Group Obsessively Researching Innovation Linked to Learning and Accomplishment"
+            pattern: ".*"
+            permissions:
+              - "Overall/Read"
+              - "Job/Build"
+              - "Job/Read"
+              - "Job/Workspace"
+              - "Job/Create"
+              - "Job/Configure"
+              - "Job/Delete"
+              - "Job/Move"
+            entries:
+              - user: "vaugie_g"
+          - name: "assist"
+            description: "Assistant"
+            pattern: ".*"
+            permissions:
+              - "Overall/Read"
+              - "Job/Read"
+              - "Job/Workspace"
+            entries:
+              - user: "nasso"
 jobs:
   - file: /var/jenkins_home/job_dsl.groovy
