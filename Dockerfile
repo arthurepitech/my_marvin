@@ -8,7 +8,7 @@ USER root
 
 RUN mkdir /var/jenkins_home/casc_configs && \
     apt-get update && \
-    apt-get install -y make git g++ && \
+    apt-get install -y make git g++ libcriterion-dev && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
